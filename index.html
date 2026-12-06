@@ -234,6 +234,12 @@ body.print-mode #printSummary{display:block;padding:20px}
 .owe-list{display:grid;gap:8px}
 .owe-row{display:flex;align-items:center;gap:12px;padding:12px;border-radius:14px;background:#f6f7fb}
 .owe-row .oi{font-size:22px}.owe-row .ot{flex:1;font-weight:600}.owe-row .ov{font-weight:800}
+.owe-btn.paid{--tc1:#d3f3e0;--tc2:#1f9d55;background:#d3f3e0!important}
+.owe-btn.paid.on{outline-color:#1f9d55}
+.owe-btn .paid-tag{display:none;font-size:.72rem;font-weight:800;color:#fff;background:#1f9d55;border-radius:99px;padding:2px 8px}
+.owe-btn.paid .paid-tag{display:inline-block}
+.owe-panel.paid .owe-amt{color:#1f9d55}
+.owe-panel.paid .owe-hero{background:#e9f8ef;border-radius:16px;padding:10px}
 .owe-more{margin-top:12px}.owe-more summary{cursor:pointer;font-weight:600;font-size:.9rem}
 table.mini td{padding:4px 6px;font-size:.8rem}
 @media(max-width:520px){.owe-av{width:48px;height:48px;font-size:26px}.owe-btn{padding:12px 4px}.owe-amt{font-size:1.6rem}}
@@ -725,9 +731,9 @@ table{font-size:.92rem}
     <div class="sec-head"><div><div class="kicker">Money</div><h2>Who owes Mabs</h2></div></div>
     <p class="muted" style="margin:0 0 14px">Tap your name</p>
     <div class="owe-pick">
-      <button class="owe-btn c2" data-p="eman"><span class="owe-av"><img class="i3d" src="img/i/bear.webp" alt=""></span><b>Eman</b></button>
-      <button class="owe-btn c6" data-p="sharol"><span class="owe-av"><img class="i3d" src="img/i/cat.webp" alt=""></span><b>Sharol</b></button>
-      <button class="owe-btn c4" data-p="dljane"><span class="owe-av"><img class="i3d" src="img/i/panda.webp" alt=""></span><b>Dunn Lee &amp; Jane</b></button>
+      <button class="owe-btn c2" data-p="eman"><span class="owe-av"><img class="i3d" src="img/i/bear.webp" alt=""></span><b>Eman</b><span class="paid-tag">PAID ✓</span></button>
+      <button class="owe-btn c6" data-p="sharol"><span class="owe-av"><img class="i3d" src="img/i/cat.webp" alt=""></span><b>Sharol</b><span class="paid-tag">PAID ✓</span></button>
+      <button class="owe-btn c4" data-p="dljane"><span class="owe-av"><img class="i3d" src="img/i/panda.webp" alt=""></span><b>Dunn Lee &amp; Jane</b><span class="paid-tag">PAID ✓</span></button>
     </div>
     <div class="card owe-box">
       <div class="owe-empty"><div style="width:56px;height:56px;margin:0 auto"><img class="i3d" src="img/i/up.webp" alt=""></div><p class="muted">Pick your name to see what you owe.</p></div>
@@ -1418,6 +1424,9 @@ $("#printBtn").onclick=()=>{
   $("#closePrint").onclick=()=>{document.body.classList.remove("print-mode");go("overview");};
 };
 })();
+</script>
+<script>
+(function(){document.querySelectorAll('.owe-panel').forEach(function(pn){var a=pn.querySelector('.owe-amt');if(!a)return;var v=parseFloat(a.textContent.replace(/[^0-9.]/g,''));if(v===0){pn.classList.add('paid');var b=document.querySelector('.owe-btn[data-p="'+pn.dataset.p+'"]');if(b)b.classList.add('paid');}});})();
 </script>
 </body>
 </html>
